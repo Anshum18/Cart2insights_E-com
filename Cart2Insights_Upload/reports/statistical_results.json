@@ -1,0 +1,134 @@
+{
+  "t_test_delivery_vs_review": {
+    "method": "Welch independent two-sample t-test",
+    "n_delayed": 7662,
+    "n_on_time": 88168,
+    "mean_review_delayed": 2.566562255285826,
+    "mean_review_on_time": 4.294150561050117,
+    "t_statistic": -89.38449012007379,
+    "p_value": 0.0,
+    "levene_p_value": 0.0,
+    "decision_at_0_05": "Evidence of a difference",
+    "note": "Welch's test does not assume equal variances. Orders without delivery dates or review scores are excluded. Association is not proof of causation."
+  },
+  "anova_category_order_value": {
+    "method": "One-way ANOVA",
+    "categories_tested": [
+      "bed_bath_table",
+      "health_beauty",
+      "sports_leisure",
+      "computers_accessories",
+      "furniture_decor",
+      "housewares",
+      "watches_gifts",
+      "telephony",
+      "auto",
+      "toys"
+    ],
+    "sample_sizes": {
+      "bed_bath_table": 9417,
+      "health_beauty": 8836,
+      "sports_leisure": 7720,
+      "computers_accessories": 6689,
+      "furniture_decor": 6449,
+      "housewares": 5884,
+      "watches_gifts": 5624,
+      "telephony": 4199,
+      "auto": 3897,
+      "toys": 3886
+    },
+    "mean_order_category_value": {
+      "bed_bath_table": 131.85533821811617,
+      "health_beauty": 163.1109178361249,
+      "sports_leisure": 149.8259689119171,
+      "computers_accessories": 158.36035281805948,
+      "furniture_decor": 139.94600558226082,
+      "housewares": 132.29057953772943,
+      "watches_gifts": 232.1375551209104,
+      "telephony": 94.04222910216718,
+      "auto": 175.87485758275596,
+      "toys": 144.46025476067936
+    },
+    "f_statistic": 194.55717324309816,
+    "p_value": 0.0,
+    "levene_p_value": 9.011201354060788e-229,
+    "decision_at_0_05": "At least one category mean differs",
+    "note": "Analysis is limited to the 10 most frequently observed categories with at least 30 order-category observations. Check the variance diagnostic; skewed monetary values can affect ANOVA assumptions."
+  },
+  "chi_square_payment_vs_status": {
+    "method": "Chi-square test of independence",
+    "payment_method_definition": "Payment type with the largest total payment_value for each order; orders with no payment record are labelled no_payment_record.",
+    "contingency_table": {
+      "approved": {
+        "boleto": 0,
+        "credit_card": 2,
+        "debit_card": 0,
+        "no_payment_record": 0,
+        "not_defined": 0,
+        "voucher": 0
+      },
+      "canceled": {
+        "boleto": 95,
+        "credit_card": 432,
+        "debit_card": 7,
+        "no_payment_record": 0,
+        "not_defined": 3,
+        "voucher": 88
+      },
+      "created": {
+        "boleto": 2,
+        "credit_card": 3,
+        "debit_card": 0,
+        "no_payment_record": 0,
+        "not_defined": 0,
+        "voucher": 0
+      },
+      "delivered": {
+        "boleto": 19191,
+        "credit_card": 72785,
+        "debit_card": 1484,
+        "no_payment_record": 1,
+        "not_defined": 0,
+        "voucher": 3017
+      },
+      "invoiced": {
+        "boleto": 67,
+        "credit_card": 231,
+        "debit_card": 6,
+        "no_payment_record": 0,
+        "not_defined": 0,
+        "voucher": 10
+      },
+      "processing": {
+        "boleto": 70,
+        "credit_card": 219,
+        "debit_card": 2,
+        "no_payment_record": 0,
+        "not_defined": 0,
+        "voucher": 10
+      },
+      "shipped": {
+        "boleto": 209,
+        "credit_card": 836,
+        "debit_card": 22,
+        "no_payment_record": 0,
+        "not_defined": 0,
+        "voucher": 40
+      },
+      "unavailable": {
+        "boleto": 150,
+        "credit_card": 427,
+        "debit_card": 6,
+        "no_payment_record": 0,
+        "not_defined": 0,
+        "voucher": 26
+      }
+    },
+    "chi2_statistic": 738.8136339845134,
+    "degrees_of_freedom": 35,
+    "p_value": 1.0462253421676569e-132,
+    "minimum_expected_cell_count": 2.0112428475176234e-05,
+    "decision_at_0_05": "Evidence of an association",
+    "note": "Review expected cell counts; if many are below 5, combine sparse categories or use an appropriate alternative."
+  }
+}
